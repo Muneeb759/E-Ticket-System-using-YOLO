@@ -43,8 +43,8 @@ graph TD
     F --> G[Dual OCR: EasyOCR + Tesseract]
     G --> H[(SQL Server DB)]
     
-    B <-->|WebSockets (Live Feed)| I[React Frontend]
-    H <-->|REST API (Analytics)| I
+    B <-->|WebSockets Live Feed| I[React Frontend]
+    H <-->|REST API Analytics| I
 ```
 
 ---
