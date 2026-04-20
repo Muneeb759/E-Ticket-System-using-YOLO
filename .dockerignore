@@ -1,0 +1,63 @@
+# ── Python ─────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────
+.venv/
+venv/
+env/
+
+# ── Environment files ─────────────────────────
+.env
+*.env
+
+# ── Data (mounted as volumes) ─────────────────
+backend/data/videos/
+backend/data/outputs/
+backend/data/traffic.db
+
+# ── Model weights (mounted as volumes) ────────
+backend/models/*.pt
+
+# ── Logs ──────────────────────────────────────
+backend/logs/
+
+# ── EasyOCR & YOLO cache ─────────────────────
+~/.EasyOCR/
+runs/
+
+# ── IDE ───────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+.sixth/
+
+# ── Git ───────────────────────────────────────
+.git/
+.gitignore
+
+# ── OS ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────
+docker/
+docker-compose.yml
+
+# ── Tests & CI ────────────────────────────────
+tests/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ── Docs ──────────────────────────────────────
+README.md

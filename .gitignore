@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Environment variables
+.env
+*.env
+
+# Data — videos and outputs (large files)
+data/videos/*
+!data/videos/.gitkeep
+data/outputs/*
+!data/outputs/.gitkeep
+data/traffic.db
+backend/data/videos/*
+!backend/data/videos/.gitkeep
+backend/data/outputs/*
+!backend/data/outputs/.gitkeep
+backend/data/traffic.db
+
+# Do NOT ignore models, they are required for Hugging Face
+# models/*.pt
+backend/models/.cache/
+
+# Logs
+logs/
+
+# EasyOCR model cache
+~/.EasyOCR/
+
+# YOLO cache
+runs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# Web (React/Node)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+.coverage

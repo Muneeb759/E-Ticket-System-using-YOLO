@@ -1,0 +1,73 @@
+# ============================================================
+# Smart City Traffic Monitor — Docker Compose
+# Services: SQL Server 2022 + FastAPI Backend (Serves React Frontend)
+# ============================================================
+# Usage:
+#   docker compose up -d            # start all services
+#   docker compose logs -f          # follow logs
+#   docker compose down             # stop all services
+# ============================================================
+
+services:
+
+  # ── SQL Server 2022 Database ───────────────────────────────
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: smartcity_db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD:-StrongP@ss2024!}"
+      MSSQL_PID: "Express"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - smartcity_net
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${SA_PASSWORD:-StrongP@ss2024!}" -C -Q "SELECT 1" || exit 1
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  # ── FastAPI Backend (Serves React App) ─────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: smartcity_app
+    environment:
+      SQL_SERVER: "db"
+      SA_PASSWORD: "${SA_PASSWORD:-StrongP@ss2024!}"
+      DATABASE_NAME: "SmartCityTraffic"
+      ODBC_DRIVER: "ODBC Driver 17 for SQL Server"
+      DATABASE_URL: "mssql+pyodbc://sa:${SA_PASSWORD:-StrongP@ss2024!}@db/SmartCityTraffic?driver=ODBC+Driver+17+for+SQL+Server&TrustServerCertificate=yes"
+      MASTER_DATABASE_URL: "mssql+pyodbc://sa:${SA_PASSWORD:-StrongP@ss2024!}@db/master?driver=ODBC+Driver+17+for+SQL+Server&TrustServerCertificate=yes"
+      LINE_POSITION_RATIO: "0.25"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data/videos:/app/backend/data/videos
+      - ./backend/data/outputs:/app/backend/data/outputs
+      - ./backend/models:/app/backend/models
+      - ./backend/logs:/app/backend/logs
+      # Optional: bind mount frontend dist for quick iterative React testing without rebuilds
+      # - ./frontend/dist:/app/frontend/dist 
+    networks:
+      - smartcity_net
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ── Volumes ──────────────────────────────────────────────────
+volumes:
+  mssql_data:
+    driver: local
+
+# ── Network ──────────────────────────────────────────────────
+networks:
+  smartcity_net:
+    driver: bridge
