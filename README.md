@@ -131,13 +131,11 @@ docker-compose up --build -d
 If you are deploying to a Docker Space on Hugging Face, simply push the repository. **Make sure to add the following metadata to your Hugging Face `README.md` to expose the correct port:**
 
 ```markdown
----
 title: Smart City Traffic Monitor
 colorFrom: blue
 colorTo: indigo
 sdk: docker
 app_port: 8000
----
 ```
 
 ---
